@@ -1,0 +1,376 @@
+* {margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'Inter', sans-serif;
+}
+
+  .logo img {
+    height: 40px; 
+    padding-top: 10px;/* соответствует размеру текста */
+    padding-right: 10px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+  }
+  .logo-text {
+    font-family: 'Vibes', cursive;
+    font-size: 40px;
+    color: rgb(0, 0, 0);
+    margin-left: 0;
+    letter-spacing: 2px;
+    line-height: 1;
+    font-weight: normal;
+    user-select: none;
+  }
+.footer {
+width: 100%;
+margin-top: 0; /* Убираем верхний отступ */
+background-image: url(../img/1-footer.png);
+background-repeat: no-repeat;
+background-size: cover;
+background-position: center;
+position: relative;
+padding: 0; /* Убираем внутренние отступы */
+box-sizing: border-box;
+overflow: hidden; /* Скрываем возможные вылезающие элементы */
+}
+
+.footer__container {
+overflow: hidden;
+width: 1440px;
+margin: 0 auto;
+display: flex;
+justify-content: space-between;
+align-items: flex-start;
+padding: 200px 0; /* Оставляем только верхний и нижний padding */
+box-sizing: border-box;
+position: relative;
+}
+/* Левая колонка */
+.footer__left {
+
+display: flex;
+flex-direction: column;
+min-width: 260px;
+}
+
+.footer__logo-row {
+display: flex;
+
+align-items: center;
+margin-bottom: 24px;
+}
+
+.footer__logo img {
+height: 40px;
+display: block;
+}
+
+.footer__brand {
+font-family: 'Vibes', cursive;
+font-size: 40px;
+color: #000000;
+margin-left: 16px;
+letter-spacing: 2px;
+line-height: 1;
+user-select: none;
+}
+
+.footer__info > div {
+display: flex;
+align-items: center;
+font-size: 16px;
+color: #666;
+margin-bottom: 12px;
+}
+
+.footer__icon {
+display: inline-flex;
+margin-right: 10px;
+width: 20px;
+height: 20px;
+}
+
+.footer__icon img {
+width: 20px;
+height: 20px;
+}
+
+/* Сервисы */
+.footer__services {
+display: flex;
+flex-direction: column;
+min-width: 180px;
+margin-right: 0;
+}
+
+.footer__title {
+font-weight: 600;
+font-size: 18px;
+margin-bottom: 16px;
+color: #222;
+}
+
+.footer__services ul {
+list-style: none;
+padding: 0;
+margin: 0;
+}
+
+.footer__services li {
+font-size: 16px;
+color: #666;
+margin-bottom: 10px;
+}
+
+/* Подписка */
+.footer__subscribe {
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+width: 100%;
+min-width: 340px;
+max-width: 400px; /* Можно увеличить при необходимости */
+font-size: 16px;
+font-weight: 600;
+color: #000;
+}
+
+.footer__subtitle {
+font-size: 15px;
+margin-bottom: 12px;
+color: #222;
+}
+
+.footer__form {
+display: flex;
+align-items: center;
+background: #fff;
+border-radius: 30px;
+overflow: hidden;
+box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+width: 100%;
+height: 48px;
+box-sizing: border-box;
+}
+
+.footer__form-icon {
+margin-left: 18px;
+margin-right: 8px;
+display: flex;
+align-items: center;
+height: 20px;
+}
+
+.footer__form-icon img {
+width: 20px;
+height: 20px;
+}
+
+.footer__form input {
+border: none;
+outline: none;
+font-size: 16px;
+flex: 1;
+padding: 0 8px;
+background: transparent;
+min-width: 0;
+}
+
+.footer__form button {
+background: #ff9800;
+color: #000000;
+border: none;
+border-radius: 30px;
+padding: 0 32px;
+height: 48px;
+font-size: 16px;
+font-weight: 600;
+cursor: pointer;
+white-space: nowrap;
+}
+
+.footer__form button:hover {
+background: #e68900;
+}
+
+/* Правая колонка */
+.footer__right {
+display: flex;
+flex-direction: column;
+min-width: 220px;
+}
+
+.footer__payment {
+margin-bottom: 32px;
+}
+
+.footer__payment-methods {
+display: flex;
+align-items: center;
+}
+
+.footer__payment-methods img {
+margin-right: 12px;
+height: 28px;
+}
+
+.footer__payment-methods img:last-child {
+margin-right: 0;
+}
+
+
+.footer__help {
+display: flex;
+align-items: center;
+font-size: 16px;
+color: #666;
+margin-bottom: 8px;
+}
+
+.footer__help-icon {
+margin-right: 8px;
+width: 20px;
+height: 20px;
+display: flex;
+align-items: center;
+}
+
+.footer__help-icon img {
+width: 20px;
+height: 20px;
+}
+
+.footer__phone {
+font-size: 22px;
+color: #ff9800;
+font-weight: 600;
+margin-left: 10px;
+}
+.dark body {
+  background-color: #1a1a1a;
+  color: #f9f9f9;
+}
+
+.dark .header {
+  background-color: #2d2d2d;
+  color: #f9f9f9;
+}
+
+
+.dark .bg-white {
+  background-color: #333 !important;
+}
+
+.dark .text-gray-500 {
+  color: #ccc !important;
+}
+
+.dark .text-gray-700 {
+  color: #ddd !important;
+}
+
+.dark .border-gray-300 {
+  border-color: #555 !important;
+  background-color:#666 !important;
+}
+
+.dark .text-sm {
+  color: #ccc !important;
+}
+
+.dark .text-gray-900 {
+  color: #ccc !important;
+}
+
+.dark .bg-gray-50 {
+  background-color: #555 !important;
+}
+
+.dark .hover\:bg-blue-700:hover {
+  background-color: #2563eb !important;
+}
+
+.dark .bg-primary {
+  background-color: #1e40af !important;
+}
+
+.dark .text-primary {
+  color: #3b82f6 !important;
+}
+
+.dark .shadow-sm {
+  box-shadow: 0 1px 2px rgba(255, 255, 255, 0.1);
+}
+
+.dark .logo-text {
+  color: #fff;
+}
+
+.dark .footer__info > div,
+.dark .footer__services li,
+.dark .footer__help {
+  color: #ccc;
+}
+
+.dark .text-black {
+  color: white !important;
+}
+
+.dark .footer__phone {
+  color: #fbbf24;
+} 
+@media (max-width: 375px) {
+  .footer__container {
+    width: 100%;
+    flex-direction: column;
+    padding: 20px;
+    align-items: center;
+  }
+
+  .footer__left,
+  .footer__services,
+  .footer__subscribe,
+  .footer__right {
+    width: 100%;
+    min-width: auto;
+    margin-bottom: 30px;
+  }
+
+  .footer__subscribe {
+    max-width: 100%;
+  }
+
+  .footer__form button {
+    padding: 0 16px;
+    font-size: 14px;
+  }
+
+  .footer__payment-methods img {
+    height: 20px;
+    margin-right: 8px;
+  }
+
+  .footer__brand {
+    font-size: 28px;
+  }
+
+  .footer__logo img {
+    height: 32px;
+  }
+
+  .footer__phone {
+    font-size: 18px;
+  }
+}
+
+footer {
+  padding: 50px 0 30px;
+}
+
+.h-8 {
+  color: rgb(96 165 250 / var(--tw-text-opacity, 1));
+}
+

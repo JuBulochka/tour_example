@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль пользователя | Wayfarer</title>
+    <link rel="stylesheet" href="../css/profile.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>tailwind.config={theme:{extend:{colors:{primary:'#1e40af',secondary:'#3b82f6'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+    <style>
+        
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="bg-white shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+          <!-- Логотип -->
+          <a href="../index.html" class="logo flex items-center">
+            <img src="../img/icon-dark.png" alt="" class=" w-auto">
+            <link href="https://fonts.googleapis.com/css2?family=Rubik+Doodle+Shadow&family=Vibes&display=swap" rel="stylesheet">
+            <span class="logo-text ml-2 text-lg font-medium " style="font-size: 44px;">wayfarer</span>
+          </a>
+          
+          <div class="flex items-center gap-4">
+            <!-- Иконка темы (видна всегда на мобильных) -->
+            <button id="themeToggle" class="w-8 h-8 flex items-center justify-center text-gray-700 md:hidden">
+              <i class="ri-moon-line ri-lg"></i>
+            </button>
+      
+            <!-- Корзина -->
+            <div class="relative">
+              <button id="cartButton" class="w-8 h-8 flex items-center justify-center text-gray-700 hover:text-[#F09814] transition relative">
+                <i class="ri-shopping-cart-2-line ri-lg"></i>
+                <span id="cartBadge" class="cart-badge hidden">0</span>
+              </button>
+            </div>
+      
+            <!-- Кнопка меню для мобильных -->
+            <button id="mobileMenuButton" class="w-8 h-8 flex items-center justify-center text-gray-700 md:hidden">
+              <i class="ri-menu-line ri-lg"></i>
+            </button>
+      
+            <!-- Кнопка входа (скрыта на мобильных) -->
+            
+                <button id="profileButton" class="w-10 h-10 rounded-full bg-gray-200 overflow-hidden">
+                    <img id="userAvatar" src="https://readdy.ai/api/search-image?query=abstract%20profile%20avatar%2C%20minimal%20design%2C%20blue%20color%20scheme&width=100&height=100&seq=avatar123&orientation=squarish" alt="Профиль" class="w-full h-full object-cover">
+                </button>
+           
+      
+            <!-- Профиль пользователя -->
+            <div id="userProfile" class="hidden">
+              <button id="profileButton" class="w-8 h-8 rounded-full bg-gray-200 overflow-hidden">
+                <img id="userAvatar" src="https://readdy.ai/api/search-image?query=abstract%20profile%20avatar%2C%20minimal%20design%2C%20blue%20color%20scheme&width=100&height=100&seq=avatar123&orientation=squarish" alt="Профиль" class="w-full h-full object-cover">
+              </button>
+            </div>
+          </div>
+        </div>
+      
+        <!-- Мобильное меню -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white py-2 px-4 border-t">
+          <nav class="flex flex-col gap-3">
+            <a href="../index.html" class="text-black text-base font-medium py-2 hover:text-[#F09814] transition-all duration-300">
+              О нас
+            </a>
+            <div id="userProfile">
+                <button id="profileButton" class="w-10 h-10 rounded-full bg-gray-200 overflow-hidden">
+                    <img id="userAvatar" src="https://readdy.ai/api/search-image?query=abstract%20profile%20avatar%2C%20minimal%20design%2C%20blue%20color%20scheme&width=100&height=100&seq=avatar123&orientation=squarish" alt="Профиль" class="w-full h-full object-cover">
+                </button>
+            </div>
+            <!-- Другие пункты меню при необходимости -->
+          </nav>
+          
+          <!-- Кнопка входа для мобильных -->
+      
+        </div>
+      </header>
+  
+
+    <!-- Profile Header -->
+    <div class="profile-header py-8">
+        <div class="container mx-auto px-4">
+            <div class="profile-header-content flex items-center">
+                <div class="avatar-upload profile-avatar mr-6">
+                    <img id="profileAvatar" src="https://cybersport-img.cdnvideo.ru/images/og-jpg/plain/71/71f5353d2455b5a11f2a3f73a3c1a648.jpg" 
+                         alt="Аватар" class="w-32 h-32 rounded-full object-cover border-4 border-white shadow-md">
+                    <div class="edit-icon">
+                        <i class="ri-camera-line text-gray-700"></i>
+                    </div>
+                    <input type="file" id="avatarInput" accept="image/*" class="hidden">
+                </div>
+                <div>
+                    <h1 id="profileName" class="text-3xl font-bold mb-1">Иван Иванов</h1>
+                    <p class="text-white opacity-90 mb-2"><i class="ri-map-pin-line mr-1"></i> Москва, Россия</p>
+                    <p class="text-white opacity-90"><i class="ri-star-fill text-yellow-300 mr-1"></i> Участник с 2023 года</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Tabs -->
+    <div class="bg-white shadow-sm">
+        <div class="container mx-auto px-4">
+            <div class="profile-tabs flex border-b">
+                <button id="profileTab" class="tab-button active py-4 px-6 font-medium text-gray-600">
+                    <i class="ri-user-line mr-2"></i> Профиль
+                </button>
+                <button id="purchasesTab" class="tab-button py-4 px-6 font-medium text-gray-600">
+                    <i class="ri-shopping-bag-line mr-2"></i> Мои туры
+                </button>
+                <button id="settingsTab" class="tab-button py-4 px-6 font-medium text-gray-600">
+                    <i class="ri-settings-3-line mr-2"></i> Настройки
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Content -->
+    <div class="container mx-auto px-4 py-8 flex-1">
+        <!-- Profile Info Section -->
+        <div id="profileSection" class="profile-section">
+            <div class="bg-white rounded-lg shadow p-6 mb-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl font-semibold">Личная информация</h2>
+                    <button id="editProfileBtn" class="text-primary flex items-center">
+                        <i class="ri-edit-line mr-1"></i> Редактировать
+                    </button>
+                </div>
+                
+                <div id="profileInfoView" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <p class="text-sm text-gray-500">Имя</p>
+                            <p id="viewFirstName" class="font-medium">Иван</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Фамилия</p>
+                            <p id="viewLastName" class="font-medium">Иванов</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <p class="text-sm text-gray-500">Email</p>
+                            <p id="viewEmail" class="font-medium">ivanov@example.com</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Телефон</p>
+                            <p id="viewPhone" class="font-medium">+7 (123) 456-78-90</p>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Адрес</p>
+                        <p id="viewAddress" class="font-medium">ул. Примерная, д. 123, кв. 45, Москва, Россия</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">О себе</p>
+                        <p id="viewBio" class="font-medium">Люблю путешествовать и открывать новые места. Предпочитаю активный отдых и экскурсии.</p>
+                    </div>
+                </div>
+                
+                <form id="profileInfoForm" class="hidden space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm text-gray-500 mb-1">Имя</label>
+                            <input type="text" id="editFirstName" value="Иван" class="w-full border border-gray-300 rounded-lg py-2 px-3 form-input">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gray-500 mb-1">Фамилия</label>
+                            <input type="text" id="editLastName" value="Иванов" class="w-full border border-gray-300 rounded-lg py-2 px-3 form-input">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm text-gray-500 mb-1">Email</label>
+                            <input type="email" id="editEmail" value="ivanov@example.com" class="w-full border border-gray-300 rounded-lg py-2 px-3 form-input">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gray-500 mb-1">Телефон</label>
+                            <input type="tel" id="editPhone" value="+7 (123) 456-78-90" class="w-full border border-gray-300 rounded-lg py-2 px-3 form-input">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm text-gray-500 mb-1">Адрес</label>
+                        <input type="text" id="editAddress" value="ул. Примерная, д. 123, кв. 45, Москва, Россия" class="w-full border border-gray-300 rounded-lg py-2 px-3 form-input">
+                    </div>
+                    <div>
+                        <label class="block text-sm text-gray-500 mb-1">О себе</label>
+                        <textarea id="editBio" rows="3" class="w-full border border-gray-300 rounded-lg py-2 px-3 form-input">Люблю путешествовать и открывать новые места. Предпочитаю активный отдых и экскурсии.</textarea>
+                    </div>
+                    <div class="flex justify-end space-x-3 pt-2">
+                        <button type="button" id="cancelEditBtn" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition">
+                            Отмена
+                        </button>
+                        <button type="submit" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-blue-700 transition">
+                            Сохранить
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow p-6">
+                <h2 class="text-xl font-semibold mb-6">Предпочтения в путешествиях</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="font-medium mb-3">Любимые направления</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Италия</span>
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Франция</span>
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Испания</span>
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Греция</span>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-medium mb-3">Тип отдыха</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">Экскурсии</span>
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">Пляжный</span>
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">Горнолыжный</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Purchases Section -->
+        <div id="purchasesSection" class="profile-section hidden">
+            <div class="mb-6 flex justify-between items-center">
+                <h2 class="text-2xl font-semibold">История покупок</h2>
+                <div class="relative">
+                    <select class="border border-gray-300 rounded-lg py-2 px-3 appearance-none pr-8">
+                        <option>Все туры</option>
+                        <option>Предстоящие</option>
+                        <option>Завершенные</option>
+                    </select>
+                    <div class="absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none">
+                        <i class="ri-arrow-down-s-line"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="space-y-4">
+                <!-- Purchase 1 -->
+                <div class="purchase-card bg-white rounded-lg shadow overflow-hidden flex flex-col md:flex-row">
+                    <div class="purchase-image w-full md:w-1/3 h-48">
+                        <img src="https://readdy.ai/api/search-image?query=luxury%20hotel%20with%20swimming%20pool%20at%20night%2C%20palm%20trees%2C%20beautiful%20lighting%2C%20resort%20in%20Turkey%2C%20high%20quality%20professional%20photo&width=400&height=300&seq=hotel1&orientation=landscape" 
+                             alt="Hotel Victoria" class="w-full h-full object-cover">
+                    </div>
+                    <div class="purchase-details w-full md:w-2/3 p-4 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start">
+                                <h3 class="text-xl font-semibold">Hotel Victoria</h3>
+                                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">Завершен</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mt-1">Исландия • 15.05.2023 - 22.05.2023</p>
+                            <div class="flex flex-wrap gap-2 mt-2">
+                                <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">All Inclusive</span>
+                                <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Первая линия</span>
+                                <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded">Песчаный пляж</span>
+                            </div>
+                            <p class="text-sm text-gray-700 mt-3">Прекрасный отель с большой территорией, несколькими бассейнами и собственным пляжем. Подходит для семейного отдыха с детьми.</p>
+                        </div>
+                        <div class="flex justify-between items-center mt-4">
+                            <div>
+                                <p class="text-gray-500 text-sm">7 ночей, 2 взрослых</p>
+                                <p class="text-xl font-bold text-primary">73 332 ₽</p>
+                            </div>
+                            <button class="px-4 py-2 border border-primary text-primary rounded-lg hover:bg-blue-50 transition">
+                                Повторить тур
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Purchase 2 -->
+                <div class="purchase-card bg-white rounded-lg shadow overflow-hidden flex flex-col md:flex-row">
+                    <div class="purchase-image w-full md:w-1/3 h-48">
+                        <img src="https://readdy.ai/api/search-image?query=luxury%205-star%20resort%20with%20infinity%20pool%2C%20palm%20trees%2C%20beachfront%2C%20evening%20lighting%2C%20elegant%20architecture%2C%20Turkey%2C%20high%20quality%20professional%20photo&width=400&height=300&seq=hotel2&orientation=landscape" 
+                             alt="Grand Resort & Spa" class="w-full h-full object-cover">
+                    </div>
+                    <div class="purchase-details w-full md:w-2/3 p-4 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start">
+                                <h3 class="text-xl font-semibold">Grand Resort & Spa</h3>
+                                <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm">Предстоящий</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mt-1">Россия • 10.08.2023 - 17.08.2023</p>
+                            <div class="flex flex-wrap gap-2 mt-2">
+                                <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">All Inclusive</span>
+                                <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Первая линия</span>
+                                <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded">СПА-центр</span>
+                            </div>
+                            <p class="text-sm text-gray-700 mt-3">Роскошный пятизвездочный курорт с собственным пляжем, спа-центром и несколькими ресторанами. Идеальный выбор для взыскательных гостей.</p>
+                        </div>
+                        <div class="flex justify-between items-center mt-4">
+                            <div>
+                                <p class="text-gray-500 text-sm">7 ночей, 2 взрослых</p>
+                                <p class="text-xl font-bold text-primary">95 750 ₽</p>
+                            </div>
+                            <div class="space-x-2">
+                                <button class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition">
+                                    Детали
+                                </button>
+                                <button class="px-4 py-2 bg-red-100 text-red-600 rounded-lg hover:bg-red-200 transition">
+                                    Отменить
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Purchase 3 -->
+                <div class="purchase-card bg-white rounded-lg shadow overflow-hidden flex flex-col md:flex-row">
+                    <div class="purchase-image w-full md:w-1/3 h-48">
+                        <img src="https://readdy.ai/api/search-image?query=modern%20beach%20apartments%20with%20balconies%2C%20swimming%20pool%2C%20palm%20trees%2C%20Turkey%2C%20high%20quality%20professional%20photo&width=400&height=300&seq=hotel3&orientation=landscape" 
+                             alt="Sunny Beach Apartments" class="w-full h-full object-cover">
+                    </div>
+                    <div class="purchase-details w-full md:w-2/3 p-4 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start">
+                                <h3 class="text-xl font-semibold">Sunny Beach Apartments</h3>
+                                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">Завершен</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mt-1">Флоренция • 12.04.2023 - 19.04.2023</p>
+                            <div class="flex flex-wrap gap-2 mt-2">
+                                <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">Завтраки</span>
+                                <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Вторая линия</span>
+                                <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded">Кухня</span>
+                            </div>
+                            <p class="text-sm text-gray-700 mt-3">Комфортабельные апартаменты недалеко от пляжа. В каждом номере есть кухня, что позволяет самостоятельно готовить. Подходит для экономичного отдыха.</p>
+                        </div>
+                        <div class="flex justify-between items-center mt-4">
+                            <div>
+                                <p class="text-gray-500 text-sm">7 ночей, 2 взрослых</p>
+                                <p class="text-xl font-bold text-primary">52 400 ₽</p>
+                            </div>
+                            <button class="px-4 py-2 border border-primary text-primary rounded-lg hover:bg-blue-50 transition">
+                                Оставить отзыв
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Settings Section -->
+        <div id="settingsSection" class="profile-section hidden">
+            <div class="bg-white rounded-lg shadow p-6 mb-6">
+                <h2 class="text-xl font-semibold mb-6">Настройки аккаунта</h2>
+                
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="font-medium mb-3">Безопасность</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="font-medium">Пароль</p>
+                                    <p class="text-sm text-gray-500">Последнее изменение: 12.03.2023</p>
+                                </div>
+                                <button class="text-primary flex items-center">
+                                    <i class="ri-edit-line mr-1"></i> Изменить
+                                </button>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="font-medium">Двухфакторная аутентификация</p>
+                                    <p class="text-sm text-gray-500">Не подключена</p>
+                                </div>
+                                <button class="text-primary flex items-center">
+                                    <i class="ri-settings-3-line mr-1"></i> Настроить
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="font-medium mb-3">Уведомления</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="font-medium">Email-уведомления</p>
+                                    <p class="text-sm text-gray-500">Получать новости и специальные предложения</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" value="" class="sr-only peer" checked>
+                                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                                </label>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="font-medium">SMS-уведомления</p>
+                                    <p class="text-sm text-gray-500">Получать важные уведомления по SMS</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" value="" class="sr-only peer">
+                                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                                </label>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="font-medium">Push-уведомления</p>
+                                    <p class="text-sm text-gray-500">Получать уведомления в приложении</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" value="" class="sr-only peer" checked>
+                                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="font-medium mb-3">Опасная зона</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center p-4 bg-red-50 rounded-lg">
+                                <div>
+                                    <p class="font-medium text-red-700">Удалить аккаунт</p>
+                                    <p class="text-sm text-red-600">После удаления восстановить аккаунт будет невозможно</p>
+                                </div>
+                                <button class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition">
+                                    Удалить
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-50 dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700">
+        <div class="container mx-auto px-4 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Лого и контакты -->
+                <div class="col-span-1">
+                    <a href="../index.html" class="logo flex items-center mb-4">
+                        <img src="../img/icon-dark.png" alt="Wayfarer Logo" class="h-8">
+                        <span class="logo-text text-2xl ml-2">wayfarer</span>
+                    </a>
+                    <div class="space-y-2">
+                        <div class="flex items-center">
+                            <i class="ri-phone-line text-primary mr-2"></i>
+                            <span class="text-gray-600 dark:text-gray-300">+7 (123) 456-78-90</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="ri-mail-line text-primary mr-2"></i>
+                            <span class="text-gray-600 dark:text-gray-300">info@wayfarer.com</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="ri-map-pin-line text-primary mr-2"></i>
+                            <span class="text-gray-600 dark:text-gray-300">г. Москва, ул. Примерная, 123</span>
+                        </div>
+                    </div>
+                </div>
+    
+                <!-- Сервисы -->
+                <div class="col-span-1">
+                    <h3 class="text-lg font-semibold mb-4 text-gray-800 dark:text-white">Сервисы</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-blue-400 transition">Горящие туры</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-blue-400 transition">Поиск туров</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-blue-400 transition">Авиабилеты</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-blue-400 transition">Отели</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-blue-400 transition">Страхование</a></li>
+                    </ul>
+                </div>
+    
+                <!-- Подписка -->
+                <div class="col-span-1 md:col-span-2">
+                    <h3 class="text-lg font-semibold mb-4 text-gray-800 dark:text-white">Подписка на рассылку</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4">Будьте в курсе наших лучших предложений</p>
+                    <form class="flex flex-col sm:flex-row gap-2">
+                        <div class="relative flex-grow">
+                            <i class="ri-mail-line absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                            <input type="email" placeholder="Ваш email" class=" pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary dark:bg-gray-700 dark:text-white">
+                        </div>
+                        <button type="submit" class="px-6 py-2 bg-primary text-white rounded-lg hover:bg-blue-700 transition whitespace-nowrap">
+                            Подписаться
+                        </button>
+                    </form>
+                    <div class="mt-6">
+                        <h4 class="text-md font-medium mb-2 text-gray-800 dark:text-white">Способы оплаты</h4>
+                        <div class="flex gap-2">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/visa/visa-original.svg" alt="Visa" class="h-8">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mastercard/mastercard-original.svg" alt="Mastercard" class="h-8">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Mir_logo.svg/1200px-Mir_logo.svg.png" alt="Mir" class="h-8">
+                        </div>
+                    </div>
+                </div>
+            </div>
+    
+            <!-- Нижняя часть футера -->
+            <div class="border-t border-gray-200 dark:border-gray-700 mt-8 pt-6 flex flex-col md:flex-row justify-between items-center">
+                <div class="text-gray-500 dark:text-gray-400 text-sm mb-4 md:mb-0">
+                    © 2023 Wayfarer. Все права защищены.
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-blue-400 transition">
+                        <i class="ri-facebook-fill ri-lg"></i>
+                    </a>
+                    <a href="#" class="text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-blue-400 transition">
+                        <i class="ri-instagram-line ri-lg"></i>
+                    </a>
+                    <a href="#" class="text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-blue-400 transition">
+                        <i class="ri-telegram-fill ri-lg"></i>
+                    </a>
+                    <a href="#" class="text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-blue-400 transition">
+                        <i class="ri-youtube-fill ri-lg"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/profile.js"></script>
+</body>
+</html>

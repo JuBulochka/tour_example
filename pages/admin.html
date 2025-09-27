@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель администратора - Wayfarer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Rubik+Doodle+Shadow&family=Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>tailwind.config={theme:{extend:{colors:{primary:'#1e40af',secondary:'#3b82f6'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+    
+</head>
+<body class="bg-gray-50">
+    <div class="admin-container">
+        <header class="bg-white shadow-sm">
+            <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+                <!-- Логотип -->
+                <a href="../index.html" class="logo">
+                  <img src="../img/icon-dark.png" alt="">
+                  <span class="logo-text">wayfarer - администратор</span>
+                </a>
+                
+                <div class="flex items-center gap-[30px]">         
+
+
+        
+                    <!-- Профиль пользователя -->
+                    <div id="userProfile" class="hidden">
+                        <button id="profileButton" class="w-10 h-10 rounded-full bg-gray-200 overflow-hidden">
+                            <img id="userAvatar" src="https://readdy.ai/api/search-image?query=abstract%20profile%20avatar%2C%20minimal%20design%2C%20blue%20color%20scheme&width=100&height=100&seq=avatar123&orientation=squarish" alt="Профиль" class="w-full h-full object-cover">
+                        </button>
+                    </div>
+        
+                    <!-- Иконка темы -->
+                    <button class="w-10 h-10 flex items-center justify-center text-gray-700">
+                        <i class="ri-sun-line ri-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+        
+        <main class="admin-main">
+            <aside class="admin-sidebar">
+                <nav>
+                    <ul class="admin-nav">
+                        <li class="has-dropdown">
+                            <a href="#" class="active">
+                                <i class="ri-dashboard-line"></i>
+                                <span>Дашборд</span>
+                                <i class="ri-arrow-down-s-line dropdown-arrow"></i>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a href="#"><i class="ri-bar-chart-line"></i> Статистика</a></li>
+                                <li><a href="#"><i class="ri-calendar-line"></i> Календарь</a></li>
+                                <li><a href="#"><i class="ri-notification-line"></i> Уведомления</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <i class="ri-shopping-bag-line"></i>
+                                <span>Бронирования</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <i class="ri-hotel-line"></i>
+                                <span>Отели</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <i class="ri-flight-takeoff-line"></i>
+                                <span>Туры</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <i class="ri-car-line"></i>
+                                <span>Аренда авто</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <i class="ri-user-line"></i>
+                                <span>Клиенты</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <i class="ri-group-line"></i>
+                                <span>Сотрудники</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <i class="ri-file-chart-line"></i>
+                                <span>Отчеты</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <i class="ri-settings-3-line"></i>
+                                <span>Настройки</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+            
+            <div class="admin-content">
+                <h1 class="admin-title">Дашборд</h1>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Всего бронирований</h3>
+                        <p>1,248</p>
+                        <div class="stat-change">
+                            <i class="ri-arrow-up-line"></i>
+                            <span>12% за месяц</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Доход</h3>
+                        <p>8,542,500 ₽</p>
+                        <div class="stat-change">
+                            <i class="ri-arrow-up-line"></i>
+                            <span>18% за месяц</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Новые клиенты</h3>
+                        <p>84</p>
+                        <div class="stat-change down">
+                            <i class="ri-arrow-down-line"></i>
+                            <span>5% за месяц</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Активные туры</h3>
+                        <p>56</p>
+                        <div class="stat-change">
+                            <i class="ri-arrow-up-line"></i>
+                            <span>3% за месяц</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="search-bar">
+                    <input type="text" class="search-input" placeholder="Поиск по бронированиям...">
+       
+                    <button class="add-btn">
+                        <i class="ri-add-line"></i>
+                        <span>Добавить</span>
+                    </button>
+                </div>
+                
+                <div class="table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Клиент</th>
+                                <th>Тур</th>
+                                <th>Даты</th>
+                                <th>Сумма</th>
+                                <th>Статус</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#10025</td>
+                                <td>Александр Иванов</td>
+                                <td>Hotel Victoria, Флоренция</td>
+                                <td>15.06 - 22.06.2025</td>
+                                <td>73,332 ₽</td>
+                                <td>
+                                    <select class="status-select paid" onchange="updateStatus(this)">
+                                        <option value="paid" selected>Оплачено</option>
+                                        <option value="pending">Ожидает оплаты</option>
+                                        <option value="canceled">Отменено</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <button class="action-btn" title="Просмотр">
+                                        <i class="ri-eye-line"></i>
+                                    </button>
+                                    <button class="action-btn" title="Редактировать">
+                                        <i class="ri-pencil-line"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#10024</td>
+                                <td>Екатерина Смирнова</td>
+                                <td>Grand Resort & Spa, Россия</td>
+                                <td>20.06 - 27.06.2025</td>
+                                <td>95,750 ₽</td>
+                                <td>
+                                    <select class="status-select pending" onchange="updateStatus(this)">
+                                        <option value="paid">Оплачено</option>
+                                        <option value="pending" selected>Ожидает оплаты</option>
+                                        <option value="canceled">Отменено</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <button class="action-btn" title="Просмотр">
+                                        <i class="ri-eye-line"></i>
+                                    </button>
+                                    <button class="action-btn" title="Редактировать">
+                                        <i class="ri-pencil-line"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#10023</td>
+                                <td>Дмитрий Петров</td>
+                                <td>Blue Bay Resort, Куба</td>
+                                <td>01.07 - 08.07.2025</td>
+                                <td>68,900 ₽</td>
+                                <td>
+                                    <select class="status-select paid" onchange="updateStatus(this)">
+                                        <option value="paid" selected>Оплачено</option>
+                                        <option value="pending">Ожидает оплаты</option>
+                                        <option value="canceled">Отменено</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <button class="action-btn" title="Просмотр">
+                                        <i class="ri-eye-line"></i>
+                                    </button>
+                                    <button class="action-btn" title="Редактировать">
+                                        <i class="ri-pencil-line"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#10022</td>
+                                <td>Ольга Васильева</td>
+                                <td>Sunny Beach Apartments, Флоренция</td>
+                                <td>10.05 - 17.05.2025</td>
+                                <td>52,400 ₽</td>
+                                <td>
+                                    <select class="status-select canceled" onchange="updateStatus(this)">
+                                        <option value="paid">Оплачено</option>
+                                        <option value="pending">Ожидает оплаты</option>
+                                        <option value="canceled" selected>Отменено</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <button class="action-btn" title="Просмотр">
+                                        <i class="ri-eye-line"></i>
+                                    </button>
+                                    <button class="action-btn" title="Редактировать">
+                                        <i class="ri-pencil-line"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Остальная часть страницы остается без изменений -->
+                <!-- ... -->
+            </div>
+                
+                <div class="pagination">
+                
+                   
+                </div>
+                
+                <!-- Форма добавления/редактирования (пример) -->
+                <div class="hidden" id="editForm">
+                    <h2 class="admin-title">Добавить новый тур</h2>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="tourName">Название тура</label>
+                            <input type="text" id="tourName" class="form-control" placeholder="Введите название">
+                        </div>
+                        <div class="form-group">
+                            <label for="tourLocation">Местоположение</label>
+                            <input type="text" id="tourLocation" class="form-control" placeholder="Страна, город">
+                        </div>
+                        <div class="form-group">
+                            <label for="tourHotel">Отель</label>
+                            <input type="text" id="tourHotel" class="form-control" placeholder="Название отеля">
+                        </div>
+                        <div class="form-group">
+                            <label for="tourStars">Категория</label>
+                            <select id="tourStars" class="form-control">
+                                <option value="5">5 звезд</option>
+                                <option value="4">4 звезды</option>
+                                <option value="3">3 звезды</option>
+                                <option value="2">2 звезды</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="tourStartDate">Дата начала</label>
+                            <input type="date" id="tourStartDate" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="tourEndDate">Дата окончания</label>
+                            <input type="date" id="tourEndDate" class="form-control">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="tourDescription">Описание</label>
+                            <textarea id="tourDescription" class="form-control" rows="3" placeholder="Описание тура"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="tourPrice">Цена (₽)</label>
+                            <input type="number" id="tourPrice" class="form-control" placeholder="Введите цену">
+                        </div>
+                        <div class="form-group">
+                            <label for="tourImage">Изображение</label>
+                            <input type="file" id="tourImage" class="form-control">
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button class="btn btn-secondary">Отменить</button>
+                        <button class="btn btn-primary">Сохранить</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <footer class="bg-gray-50 dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700">
+        <div class="container mx-auto px-4 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Лого и контакты -->
+                <div class="col-span-1">
+                    <a href="../index.html" class="logo flex items-center mb-4">
+                        <img src="../img/icon-dark.png" alt="Wayfarer Logo" class="h-8">
+                        <span class="logo-text text-2xl ml-2">wayfarer</span>
+                    </a>
+                    <div class="space-y-2">
+                        <div class="flex items-center">
+                            <i class="ri-phone-line text-primary mr-2"></i>
+                            <span class="text-gray-600 dark:text-gray-300">+7 (123) 456-78-90</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="ri-mail-line text-primary mr-2"></i>
+                            <span class="text-gray-600 dark:text-gray-300">info@wayfarer.com</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="ri-map-pin-line text-primary mr-2"></i>
+                            <span class="text-gray-600 dark:text-gray-300">г. Москва, ул. Примерная, 123</span>
+                        </div>
+                    </div>
+                </div>
+    
+                <!-- Сервисы -->
+                <div class="col-span-1">
+                    <h3 class="text-lg font-semibold mb-4 text-gray-800 dark:text-white">Сервисы</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-blue-400 transition">Горящие туры</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-blue-400 transition">Поиск туров</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-blue-400 transition">Авиабилеты</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-blue-400 transition">Отели</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-blue-400 transition">Страхование</a></li>
+                    </ul>
+                </div>
+    
+                <!-- Подписка -->
+                <div class="col-span-1 md:col-span-2">
+                    <h3 class="text-lg font-semibold mb-4 text-gray-800 dark:text-white">Подписка на рассылку</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4">Будьте в курсе наших лучших предложений</p>
+                    <form class="flex flex-col sm:flex-row gap-2">
+                        <div class="relative flex-grow">
+                            <i class="ri-mail-line absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                            <input type="email" placeholder="Ваш email" class="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary dark:bg-gray-700 dark:text-white">
+                        </div>
+                        <button type="submit" class="px-6 py-2 bg-primary text-white rounded-lg hover:bg-blue-700 transition whitespace-nowrap">
+                            Подписаться
+                        </button>
+                    </form>
+                    <div class="mt-6">
+                        <h4 class="text-md font-medium mb-2 text-gray-800 dark:text-white">Способы оплаты</h4>
+                        <div class="flex gap-2">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/visa/visa-original.svg" alt="Visa" class="h-8">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mastercard/mastercard-original.svg" alt="Mastercard" class="h-8">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Mir_logo.svg/1200px-Mir_logo.svg.png" alt="Mir" class="h-8">
+                        </div>
+                    </div>
+                </div>
+            </div>
+    
+            <!-- Нижняя часть футера -->
+            <div class="border-t border-gray-200 dark:border-gray-700 mt-8 pt-6 flex flex-col md:flex-row justify-between items-center">
+                <div class="text-gray-500 dark:text-gray-400 text-sm mb-4 md:mb-0">
+                    © 2023 Wayfarer. Все права защищены.
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-blue-400 transition">
+                        <i class="ri-facebook-fill ri-lg"></i>
+                    </a>
+                    <a href="#" class="text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-blue-400 transition">
+                        <i class="ri-instagram-line ri-lg"></i>
+                    </a>
+                    <a href="#" class="text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-blue-400 transition">
+                        <i class="ri-telegram-fill ri-lg"></i>
+                    </a>
+                    <a href="#" class="text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-blue-400 transition">
+                        <i class="ri-youtube-fill ri-lg"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="../js/admin.js">
+    </script>
+</body>
+</html>

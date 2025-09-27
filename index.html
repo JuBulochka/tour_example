@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wayfarr - Мировые туры</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik+Doodle+Shadow&family=Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+</head>
+<body>
+    <section class="hero-section">
+      <video class="hero-video" autoplay muted loop playsinline>
+        <source src="./img/oblaka.mp4" type="video/mp4" />
+        Ваш браузер не поддерживает видео.
+      </video>
+        <div class="container">
+            <header>
+                <a href="#" class="logo">
+                  <img src="./img/icon.png" alt="">
+                  <span class="logo-text">wayfarer</span>
+                  
+                </a>
+                
+                
+                <nav>
+                  <ul style="display: flex; align-items: center; list-style: none; gap: 30px; margin: 0; padding: 0;">
+                    <li style="display: flex; align-items: center; height: 80px;">
+                      <i class="fas fa-moon theme-toggle" id="themeToggle" style="font-size: 1.25rem;"></i>
+                    </li>
+                    <li style="display: flex; align-items: center; height: 40px;">
+                      <a href="./pages/katalog.html" style="text-decoration: none; color: inherit; font-size: 1.3rem;">Поиск туров</a>
+                    </li>
+
+                  </ul>
+                </nav>
+              </header>
+
+            <div class="hero-content">
+                <h1 class="hero-title">Мировые туры</h1>
+                <p class="hero-text">От уютных европейских улочек до затерянных тропических островов, от экстремальных приключений до роскошного отдыха — мы проложим ваш идеальный маршрут.</p>
+                
+                <button class="hero-btn">Подобрать тур</button>
+            </div>
+
+            <div class="slider-container">
+                <div class="slider">
+                    <div class="slide">
+                        <img src="./img/iceland.jpg" alt="Исландия">
+                        <div class="slide-caption">Исландия</div>
+                    </div>
+                    <div class="slide">
+                        <img src="./img/baikal.jpg" alt="Россия">
+                        <div class="slide-caption">Россия</div>
+                    </div>
+                    <div class="slide">
+                        <img src="./img/cuba.jpg" alt="Куба">
+                        <div class="slide-caption">Куба</div>
+                    </div>
+                    <div class="slide">
+                        <img src="./img/floren.jpg" alt="Флоренция">
+                        <div class="slide-caption">Флоренция</div>
+                    </div>
+                    <div class="slide">
+                        <img src="./img/capetown.jpg" alt="Кейптаун">
+                        <div class="slide-caption">Кейптаун</div>
+                    </div>
+                    <div class="slide">
+                        <img src="./img/japan.jpg" alt="Япония">
+                        <div class="slide-caption">Япония</div>
+                    </div>
+                </div>
+                <div class="slider-controls">
+                    <button class="slider-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
+                    <button class="slider-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="travel-container">
+        
+        <!-- Главный длинный блок слева -->
+        <div class="main-feature-block support-block">
+            <div class="feature-content">
+            <h3>Поддержка 24/7</h3>
+            <p>Мы здесь, чтобы помочь вам до, во время и после вашей поездки.</p>
+          </div>
+          <div class="support-images">
+            <div class="support-image support-image-1"></div>
+            <div class="support-image support-image-2"></div>
+          </div>
+
+        </div>
+      
+        <!-- Правая колонка с двумя блоками -->
+        <div class="right-column">
+          <!-- Блок с лучшей ценой -->
+          <div class="small-feature-block price-block">
+            <div class="feature-content">
+              <h3>Лучшая цена</h3>
+              <p>Фиксируем цены в течение 48 часов с момента подтверждения заказа.</p>
+              <button class="predlozhenie">Предложение</button>
+            </div>
+          </div>
+        
+          <!-- Блок с сохранением времени -->
+          <div class="small-feature-block time-block">
+            <div class="feature-content">
+              <h3>Сохрани свое время!</h3>
+              <p>Исследуйте, заказывайте, парите: Вас ждет Путешествие!</p>
+              <button class="predlozhenie">Предложение</button>
+            </div>
+          </div>
+        </div>
+        
+          <!-- Оранжевый кружок и изображение туристов -->
+           
+          <div class="three-column">
+          <div class="tourists-section">
+            <div class="bg-tour"></div>
+            <div class="orange-circle"><p class="skidka-39">Скидка 39% </p> <p class="rubl">₽ 70 999</p> <p class="bron">бронируй <br> сейчас</p></div>
+            <div class="tourists-image"><!-- Изображение туристов --></div>
+      
+        </div>
+    </section>
+    
+    <section class="akcii-review-wrapper">
+      <section class="akcii">
+          <div class="akcii-grid">
+            <div class="subscribe-block">
+              <div class="subscribe-image"></div>
+              <div class="subscribe-content">
+                <p class="subscribe-title">Подпишись, чтобы быть в курсе новостей</p>
+                <div class="subscribe-form">
+                  <input type="email" placeholder="email" />
+                  <button>Подпишись</button>
+                </div>
+              </div>
+            </div>
+        
+            <div class="iceland-block">
+              <div class="iceland-image"></div>
+              <div class="iceland-content">
+                <p class="iceland-title">ИСЛАНДИЯ</p>
+                <p>Перелет + 4 ночи</p>
+                <div class="iceland-price">Р 15 000</div>
+              </div>
+            </div>
+        
+            <div class="baikal-block">
+              <div class="baikal-title">Байкал</div>
+              <p class="baikal-description">
+                Приглашаем вас в путешествие к сердцу Сибири — великому и загадочному Байкалу. Это не просто озеро, а живой организм с душой и характером, место, где природа раскрывается во всей своей первозданной красоте.
+              </p>
+              <p class="gradus">65°</p>
+            </div>
+        
+            <div class="florence-diving">
+              <div class="florence-image"></div>
+              <div class="florence-content">
+                <p class="florence-title">Дайвинг во Флоренции</p>
+                <p>обучение для начинающих и опытных дайверов</p>
+                <p class="florence-price">Р 15 999</p>
+              </div>
+            </div>
+        
+            <div class="seoul-block">
+              <p class="seoul-title">Исследуйте Сеул</p>
+              <p>200 отелей, 345 местных рейсов и 234 автобусных сервиса</p>
+            </div>
+        
+            <div class="cuba-block">
+              <p class="discount-badge">СКИДКА 50%</p>
+              <p class="cuba-title">Куба</p>
+              <p class="iceland-price">Р 15 999</p>
+            </div>
+        
+            <div class="help-block">
+              <div class="help-image"></div>
+              <div class="help-content">
+                <p class="help-title">Нужна помощь?</p>
+                <p>Свяжитесь с нашей поддержкой! Вам помогут подобрать подходящий тур, для этого вам нужно войти в аккаунт.</p>
+                <button class="help-btn">Регистрация</button>
+              </div>
+            </div>
+        
+            <div class="cape-town-small">
+              <div class="cape-town-image"></div>
+              <div class="cape-town-content">
+                <p class="cape-town-title">Кейптаун</p>
+                <p>Перелет + 4 ночи</p>
+                <p class="iceland-price">Р 15 000</p>
+              </div>
+            </div>
+        
+            <div class="cape-town-large">
+              <p class="cape-town-large-title">Кейптаун</p>
+            </div>          
+          </div>
+          <div class="akcii-plane"></div>
+          <div class="akcii-woman-child"></div>
+          <div class="akcii-pattern"></div>
+
+
+      </section>
+      
+      <section class="review-section">
+        <div class="review-bg-text">ОТЗЫВ</div>
+        <div class="review-video-wrapper">
+          <video 
+            class="review-video"
+            src="./img/video.mp4" 
+            muted
+            playsinline
+            preload="auto"
+            loop
+            poster="./img/video-poster.jpg"
+          ></video>
+        </div>
+      </section>
+      
+      <footer class="bg-gray-50 dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700">
+        <div class="container mx-auto px-4 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Лого и контакты -->
+                <div class="col-span-1">
+                    <a href="../index.html" class="logo flex items-center mb-4">
+                        <img src="../img/icon-dark.png" alt="Wayfarer Logo" class="h-8">
+                        <span class="logo-text text-2xl ml-2">wayfarer</span>
+                    </a>
+                    <div class="space-y-2">
+                        <div class="flex items-center">
+                            <i class="ri-phone-line text-primary mr-2"></i>
+                            <span class="text-gray-600 dark:text-gray-300">+7 (123) 456-78-90</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="ri-mail-line text-primary mr-2"></i>
+                            <span class="text-gray-600 dark:text-gray-300">info@wayfarer.com</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="ri-map-pin-line text-primary mr-2"></i>
+                            <span class="text-gray-600 dark:text-gray-300">г. Москва, ул. Примерная, 123</span>
+                        </div>
+                    </div>
+                </div>
+    
+                <!-- Сервисы -->
+                <div class="col-span-1">
+                    <h3 class="text-lg font-semibold mb-4 text-gray-800 dark:text-white">Сервисы</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-blue-400 transition">Горящие туры</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-blue-400 transition">Поиск туров</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-blue-400 transition">Авиабилеты</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-blue-400 transition">Отели</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-blue-400 transition">Страхование</a></li>
+                    </ul>
+                </div>
+    
+                <!-- Подписка -->
+                <div class="col-span-1 md:col-span-2">
+                    <h3 class="text-lg font-semibold mb-4 text-gray-800 dark:text-white">Подписка на рассылку</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4">Будьте в курсе наших лучших предложений</p>
+                    <form class="flex flex-col sm:flex-row gap-2">
+                        <div class="relative flex-grow">
+                            <i class="ri-mail-line absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                            <input type="email" placeholder="Ваш email" class="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary dark:bg-gray-700 dark:text-white">
+                        </div>
+                        <button type="submit" class="px-6 py-2 bg-primary text-white rounded-lg hover:bg-blue-700 transition whitespace-nowrap">
+                            Подписаться
+                        </button>
+                    </form>
+                    <div class="mt-6">
+                        <h4 class="text-md font-medium mb-2 text-gray-800 dark:text-white">Способы оплаты</h4>
+                        <div class="flex gap-2">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/visa/visa-original.svg" alt="Visa" class="h-8">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mastercard/mastercard-original.svg" alt="Mastercard" class="h-8">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Mir_logo.svg/1200px-Mir_logo.svg.png" alt="Mir" class="h-8">
+                        </div>
+                    </div>
+                </div>
+            </div>
+    
+            <!-- Нижняя часть футера -->
+            <div class="border-t border-gray-200 dark:border-gray-700 mt-8 pt-6 flex flex-col md:flex-row justify-between items-center">
+                <div class="text-gray-500 dark:text-gray-400 text-sm mb-4 md:mb-0">
+                    © 2023 Wayfarer. Все права защищены.
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-blue-400 transition">
+                        <i class="ri-facebook-fill ri-lg"></i>
+                    </a>
+                    <a href="#" class="text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-blue-400 transition">
+                        <i class="ri-instagram-line ri-lg"></i>
+                    </a>
+                    <a href="#" class="text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-blue-400 transition">
+                        <i class="ri-telegram-fill ri-lg"></i>
+                    </a>
+                    <a href="#" class="text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-blue-400 transition">
+                        <i class="ri-youtube-fill ri-lg"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Туристическое агентство</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="../css/katalog.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rubik+Doodle+Shadow&family=Vibes&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>tailwind.config={theme:{extend:{colors:{primary:'#1e40af',secondary:'#3b82f6'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+    <style>
+        * {margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Inter', sans-serif;
+        }
+
+        .logo img {
+            height: 40px; 
+            padding-top: 10px;
+            padding-right: 10px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        .logo-text {
+            font-family: 'Vibes', cursive;
+            font-size: 40px;
+            color: rgb(0, 0, 0);
+            margin-left: 0;
+            letter-spacing: 2px;
+            line-height: 1;
+            font-weight: normal;
+            user-select: none;
+        }
+        
+        .footer {
+            width: 100%;
+            margin-top: 0;
+            background-image: url(../img/1-footer.png);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            padding: 0;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        .footer__container {
+            overflow: hidden;
+            width: 1440px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 200px 0;
+            box-sizing: border-box;
+            position: relative;
+        }
+        
+        .footer__left {
+            display: flex;
+            flex-direction: column;
+            min-width: 260px;
+        }
+
+        .footer__logo-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .footer__logo img {
+            height: 40px;
+            display: block;
+        }
+
+        .footer__brand {
+            font-family: 'Vibes', cursive;
+            font-size: 40px;
+            color: #000000;
+            margin-left: 16px;
+            letter-spacing: 2px;
+            line-height: 1;
+            user-select: none;
+        }
+
+        .footer__info > div {
+            display: flex;
+            align-items: center;
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 12px;
+        }
+
+        .footer__icon {
+            display: inline-flex;
+            margin-right: 10px;
+            width: 20px;
+            height: 20px;
+        }
+
+        .footer__icon img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .footer__services {
+            display: flex;
+            flex-direction: column;
+            min-width: 180px;
+            margin-right: 0;
+        }
+
+        .footer__title {
+            font-weight: 600;
+            font-size: 18px;
+            margin-bottom: 16px;
+            color: #222;
+        }
+
+        .footer__services ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer__services li {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .footer__subscribe {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            width: 100%;
+            min-width: 340px;
+            max-width: 400px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #000;
+        }
+
+        .footer__subtitle {
+            font-size: 15px;
+            margin-bottom: 12px;
+            color: #222;
+        }
+
+        .footer__form {
+            display: flex;
+            align-items: center;
+            background: #fff;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            width: 100%;
+            height: 48px;
+            box-sizing: border-box;
+        }
+
+        .footer__form-icon {
+            margin-left: 18px;
+            margin-right: 8px;
+            display: flex;
+            align-items: center;
+            height: 20px;
+        }
+
+        .footer__form-icon img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .footer__form input {
+            border: none;
+            outline: none;
+            font-size: 16px;
+            flex: 1;
+            padding: 0 8px;
+            background: transparent;
+            min-width: 0;
+        }
+
+        .footer__form button {
+            background: #ff9800;
+            color: #000000;
+            border: none;
+            border-radius: 30px;
+            padding: 0 32px;
+            height: 48px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .footer__form button:hover {
+            background: #e68900;
+        }
+
+        .footer__right {
+            display: flex;
+            flex-direction: column;
+            min-width: 220px;
+        }
+
+        .footer__payment {
+            margin-bottom: 32px;
+        }
+
+        .footer__payment-methods {
+            display: flex;
+            align-items: center;
+        }
+
+        .footer__payment-methods img {
+            margin-right: 12px;
+            height: 28px;
+        }
+
+        .footer__payment-methods img:last-child {
+            margin-right: 0;
+        }
+
+        .footer__help {
+            display: flex;
+            align-items: center;
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .footer__help-icon {
+            margin-right: 8px;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer__help-icon img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .footer__phone {
+            font-size: 22px;
+            color: #ff9800;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        
+        .dark body {
+            background-color: #1a1a1a;
+            color: #f9f9f9;
+        }
+
+        .dark .header,
+        .dark .footer {
+            background-color: #2d2d2d;
+            color: #f9f9f9;
+        }
+
+        .dark .bg-white {
+            background-color: #333 !important;
+        }
+
+        .dark .text-gray-500 {
+            color: #ccc !important;
+        }
+
+        .dark .text-gray-700 {
+            color: #ddd !important;
+        }
+
+        .dark .border-gray-300 {
+            border-color: #555 !important;
+        }
+
+        .dark .hover\:bg-blue-700:hover {
+            background-color: #2563eb !important;
+        }
+
+        .dark .bg-primary {
+            background-color: #1e40af !important;
+        }
+
+        .dark .text-primary {
+            color: #3b82f6 !important;
+        }
+
+        .dark .shadow-sm {
+            box-shadow: 0 1px 2px rgba(255, 255, 255, 0.1);
+        }
+
+        .dark .logo-text {
+            color: #fff;
+        }
+
+        .dark .footer__info > div,
+        .dark .footer__services li,
+        .dark .footer__help {
+            color: #ccc;
+        }
+
+        .dark .footer__phone {
+            color: #fbbf24;
+        } 
+        
+        @media (max-width: 375px) {
+            .footer__container {
+                width: 100%;
+                flex-direction: column;
+                padding: 20px;
+                align-items: center;
+            }
+
+            .footer__left,
+            .footer__services,
+            .footer__subscribe,
+            .footer__right {
+                width: 100%;
+                min-width: auto;
+                margin-bottom: 30px;
+            }
+
+            .footer__subscribe {
+                max-width: 100%;
+            }
+
+            .footer__form button {
+                padding: 0 16px;
+                font-size: 14px;
+            }
+
+            .footer__payment-methods img {
+                height: 20px;
+                margin-right: 8px;
+            }
+
+            .footer__brand {
+                font-size: 28px;
+            }
+
+            .footer__logo img {
+                height: 32px;
+            }
+
+            .footer__phone {
+                font-size: 18px;
+            }
+        }
+        
+        /* Custom styles for cart badge */
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #F09814;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        /* Hotel card hover effect */
+        .hotel-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+        
+        .hotel-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Modal animations */
+        .modal {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+        
+        .modal:not(.hidden) {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Custom checkbox styles */
+        .custom-checkbox {
+            position: absolute;
+            opacity: 0;
+        }
+        
+        .custom-checkbox-label {
+            position: relative;
+            padding-left: 25px;
+            cursor: pointer;
+        }
+        
+        .custom-checkbox-label:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 1px;
+            width: 16px;
+            height: 16px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            background: #fff;
+        }
+        
+        .custom-checkbox:checked + .custom-checkbox-label:before {
+            background: #3b82f6;
+            border-color: #3b82f6;
+        }
+        
+        .custom-checkbox:checked + .custom-checkbox-label:after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 6px;
+            width: 6px;
+            height: 10px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+        
+        /* Range slider customization */
+        .range-slider {
+            -webkit-appearance: none;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 5px;
+            outline: none;
+        }
+        
+        .range-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #3b82f6;
+            cursor: pointer;
+        }
+        
+        .range-slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #3b82f6;
+            cursor: pointer;
+        }
+        
+        /* Tab styles */
+        .tab-button {
+            background: transparent;
+            color: #666;
+            font-weight: 500;
+        }
+        
+        .tab-button.active {
+            background: #3b82f6;
+            color: white;
+        }
+        
+        /* Button styles */
+        .rounded-button {
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="bg-white shadow-sm">
+      <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+          <!-- Логотип -->
+          <a href="../index.html" class="logo">
+            <img src="../img/icon-dark.png" alt="">
+            <span class="logo-text">wayfarer</span>
+          </a>
+          
+          <div class="flex items-center gap-[30px]">
+              <!-- Навигация -->
+              <nav class="hidden md:flex items-center gap-[30px]">
+                <ul class="flex list-none items-center gap-[30px]"> <!-- Добавлено items-center -->
+                    <li class="flex items-center"> <!-- Добавлено flex и items-center -->
+                        <!-- Иконка темы -->
+                        <button id="themeToggle" class="w-10 h-10 flex items-center justify-center text-gray-700">
+                            <i class="ri-moon-line ri-lg"></i>
+                        </button>
+                    </li>
+                    <li class="relative flex items-center"> <!-- Добавлено flex и items-center -->
+                        <a href="../index.html" class="text-black text-lg font-medium pb-1 hover:text-[#F09814] transition-all duration-300 relative block">
+                            О нас
+                            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-[#FFBC00] transition-all duration-300 group-hover:w-full"></span>
+                        </a>
+                    </li>
+                  
+                </ul>
+            </nav>
+  
+              <!-- Корзина -->
+              <div class="relative">
+                  <button id="cartButton" class="w-10 h-10 flex items-center justify-center text-gray-700 hover:text-[#F09814] transition relative">
+                      <i class="ri-shopping-cart-2-line ri-lg"></i>
+                      <span id="cartBadge" class="cart-badge hidden">0</span>
+                  </button>
+              </div>
+  
+              <!-- Кнопка входа -->
+              <button id="loginButton" class="px-5 py-2.5 rounded-[15px] text-lg bg-white text-[#F09814] border border-[#F09814] cursor-pointer inline-block hover:bg-[#F09814] hover:text-white transition-colors duration-300">
+                  Войти
+              </button>
+  
+              <!-- Профиль пользователя -->
+              <div id="userProfile" class="hidden">
+                  <button id="profileButton" class="w-10 h-10 rounded-full bg-gray-200 overflow-hidden">
+                      <img id="userAvatar" src="https://readdy.ai/api/search-image?query=abstract%20profile%20avatar%2C%20minimal%20design%2C%20blue%20color%20scheme&width=100&height=100&seq=avatar123&orientation=squarish" alt="Профиль" class="w-full h-full object-cover">
+                  </button>
+              </div>
+          </div>
+      </div>
+  </header>
+  
+
+    <!-- Hero Banner -->
+    <div class="w-full h-[300px] bg-cover bg-center relative" style="background-image: url('https://readdy.ai/api/search-image?query=beautiful%20hot%20air%20balloons%20flying%20over%20scenic%20landscape%20at%20sunset%2C%20vibrant%20red%20balloons%2C%20blue%20mountains%20in%20background%2C%20dramatic%20sky%2C%20travel%20concept%2C%20high%20quality%20professional%20photo&width=1200&height=400&seq=banner123&orientation=landscape');">
+        <div class="absolute inset-0 bg-black bg-opacity-30"></div>
+    </div>
+
+    <!-- Search Filters -->
+    <div class="container mx-auto px-4 -mt-16 relative z-10">
+      <div class="bg-white rounded-lg shadow-lg p-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
+              <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">Город вылета</label>
+                  <div class="relative">
+                      <select id="departureCity" class="w-full border border-gray-300 rounded-lg py-2 px-3 appearance-none pr-8">
+                          <option value="Москва">Москва</option>
+                          <option value="Санкт-Петербург">Санкт-Петербург</option>
+                          <option value="Казань">Казань</option>
+                          <option value="Сочи">Сочи</option>
+                          <option value="Екатеринбург">Екатеринбург</option>
+                      </select>
+                      <div class="absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none">
+                          <i class="ri-arrow-down-s-line"></i>
+                      </div>
+                  </div>
+              </div>
+              <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">Страна</label>
+                  <div class="relative">
+                      <select id="country" class="w-full border border-gray-300 rounded-lg py-2 px-3 appearance-none pr-8">
+                          <option value="Турция">Флоренция</option>
+                          <option value="Египет">Кейптаун</option>
+                          <option value="ОАЭ">ЮАР</option>
+                          <option value="Таиланд">Россия</option>
+                          <option value="Кипр">Исландия</option>
+                          <option value="Куба">Куба</option>
+                      </select>
+                      <div class="absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none">
+                          <i class="ri-arrow-down-s-line"></i>
+                      </div>
+                  </div>
+              </div>
+              <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">Дата вылета</label>
+                  <div class="relative">
+                      <input type="date" id="departureDate" class="w-full border border-gray-300 rounded-lg py-2 px-3">
+                  </div>
+              </div>
+              <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">Ночей</label>
+                  <div class="relative">
+                      <select id="nights" class="w-full border border-gray-300 rounded-lg py-2 px-3 appearance-none pr-8">
+                          <option value="7">7</option>
+                          <option value="10">10</option>
+                          <option value="14">14</option>
+                          <option value="21">21</option>
+                      </select>
+                      <div class="absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none">
+                          <i class="ri-arrow-down-s-line"></i>
+                      </div>
+                  </div>
+              </div>
+              <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">Туристы</label>
+                  <div class="relative">
+                      <select id="tourists" class="w-full border border-gray-300 rounded-lg py-2 px-3 appearance-none pr-8">
+                          <option value="1">1 взрослый</option>
+                          <option value="2" selected>2 взрослых</option>
+                          <option value="3">2 взрослых, 1 ребенок</option>
+                          <option value="4">2 взрослых, 2 детей</option>
+                      </select>
+                      <div class="absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none">
+                          <i class="ri-arrow-down-s-line"></i>
+                      </div>
+                  </div>
+              </div>
+          </div>
+          
+          <!-- Полоска с ценой на всю ширину -->
+          <div class="w-full mb-6">
+              <label class="block text-sm font-medium text-gray-700 mb-1">Бюджет: <span id="budgetValue">60000 ₽</span></label>
+              <input type="range" id="budget" min="10000" max="200000" step="10000" value="200000" 
+                     class="w-full range-slider h-2 bg-gray-200 rounded-full appearance-none">
+          </div>
+          
+          <!-- Поисковая строка с увеличенными элементами -->
+          <div class="flex flex-col md:flex-row gap-4 items-center">
+              <div class="w-full md:w-4/5"> <!-- Увеличенная ширина поисковика -->
+                  <div class="relative">
+                      <input type="text" id="searchInput" placeholder="Поиск по названию отеля" 
+                             class="w-full border border-gray-300 rounded-lg py-3 pl-10 pr-3 text-base"> <!-- Увеличен padding и текст -->
+                      <div class="absolute left-3 top-1/2 transform -translate-y-1/2">
+                          <i class="ri-search-line text-gray-400"></i>
+                      </div>
+                  </div>
+              </div>
+              <!-- Увеличенная кнопка -->
+              <button id="searchButton" 
+              class="w-full md:w-auto bg-primary text-white px-20 py-3 rounded-lg whitespace-nowrap hover:bg-blue-700 transition text-base font-medium">
+          Найти туры
+      </button>
+          </div>
+      </div>
+  </div>
+
+    <!-- Filters Sidebar and Hotel Listings -->
+    <div class="container mx-auto px-4 py-8">
+        <div class="flex flex-col md:flex-row gap-6">
+            <!-- Filters Sidebar -->
+            <div class="w-full md:w-1/4 lg:w-1/5">
+                <div class="bg-white rounded-lg shadow p-4">
+                    <h3 class="font-medium text-lg mb-4">Фильтры</h3>
+                    
+                    <div class="mb-4">
+                        <h4 class="font-medium mb-2">Тип размещения</h4>
+                        <div class="space-y-2">
+                            <div>
+                                <input type="checkbox" id="filter-hotel" class="custom-checkbox" checked>
+                                <label for="filter-hotel" class="custom-checkbox-label text-sm">Отель</label>
+                            </div>
+                            <div>
+                                <input type="checkbox" id="filter-apartment" class="custom-checkbox">
+                                <label for="filter-apartment" class="custom-checkbox-label text-sm">Апартаменты</label>
+                            </div>
+                            <div>
+                                <input type="checkbox" id="filter-villa" class="custom-checkbox">
+                                <label for="filter-villa" class="custom-checkbox-label text-sm">Вилла</label>
+                            </div>
+                            <div>
+                                <input type="checkbox" id="filter-hostel" class="custom-checkbox">
+                                <label for="filter-hostel" class="custom-checkbox-label text-sm">Хостел</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h4 class="font-medium mb-2">Рейтинг</h4>
+                        <div class="space-y-2">
+                            <div>
+                                <input type="checkbox" id="filter-5stars" class="custom-checkbox">
+                                <label for="filter-5stars" class="custom-checkbox-label text-sm">5 звезд</label>
+                            </div>
+                            <div>
+                                <input type="checkbox" id="filter-4stars" class="custom-checkbox" checked>
+                                <label for="filter-4stars" class="custom-checkbox-label text-sm">4 звезды</label>
+                            </div>
+                            <div>
+                                <input type="checkbox" id="filter-3stars" class="custom-checkbox">
+                                <label for="filter-3stars" class="custom-checkbox-label text-sm">3 звезды</label>
+                            </div>
+                            <div>
+                                <input type="checkbox" id="filter-2stars" class="custom-checkbox">
+                                <label for="filter-2stars" class="custom-checkbox-label text-sm">2 звезды</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h4 class="font-medium mb-2">Питание</h4>
+                        <div class="space-y-2">
+                            <div>
+                                <input type="checkbox" id="filter-ai" class="custom-checkbox" >
+                                <label for="filter-ai" class="custom-checkbox-label text-sm">All Inclusive</label>
+                            </div>
+                            <div>
+                                <input type="checkbox" id="filter-fb" class="custom-checkbox">
+                                <label for="filter-fb" class="custom-checkbox-label text-sm">Полный пансион</label>
+                            </div>
+                            <div>
+                                <input type="checkbox" id="filter-hb" class="custom-checkbox">
+                                <label for="filter-hb" class="custom-checkbox-label text-sm">Полупансион</label>
+                            </div>
+                            <div>
+                                <input type="checkbox" id="filter-bb" class="custom-checkbox">
+                                <label for="filter-bb" class="custom-checkbox-label text-sm">Завтраки</label>
+                            </div>
+                            <div>
+                                <input type="checkbox" id="filter-ro" class="custom-checkbox">
+                                <label for="filter-ro" class="custom-checkbox-label text-sm">Без питания</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-medium mb-2">Удобства</h4>
+                        <div class="space-y-2">
+                            <div>
+                                <input type="checkbox" id="filter-pool" class="custom-checkbox" checked>
+                                <label for="filter-pool" class="custom-checkbox-label text-sm">Бассейн</label>
+                            </div>
+                            <div>
+                                <input type="checkbox" id="filter-beach" class="custom-checkbox" checked>
+                                <label for="filter-beach" class="custom-checkbox-label text-sm">Пляж</label>
+                            </div>
+                            <div>
+                                <input type="checkbox" id="filter-wifi" class="custom-checkbox">
+                                <label for="filter-wifi" class="custom-checkbox-label text-sm">Wi-Fi</label>
+                            </div>
+                            <div>
+                                <input type="checkbox" id="filter-spa" class="custom-checkbox">
+                                <label for="filter-spa" class="custom-checkbox-label text-sm">СПА</label>
+                            </div>
+                            <div>
+                                <input type="checkbox" id="filter-gym" class="custom-checkbox">
+                                <label for="filter-gym" class="custom-checkbox-label text-sm">Фитнес-центр</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Hotel Listings -->
+            <div class="w-full md:w-3/4 lg:w-4/5">
+                <div class="flex justify-between items-center mb-4">
+                    <div class="text-sm text-gray-600">Найдено результатов: <span id="resultsCount">6</span></div>
+                    <div class="flex items-center">
+                        <span class="text-sm text-gray-600 mr-2">Сортировать:</span>
+                        <select id="sortOrder" class="border border-gray-300 rounded-lg py-1 px-2 text-sm appearance-none pr-8 relative">
+                            <option value="price-asc">По цене (сначала дешевле)</option>
+                            <option value="price-desc">По цене (сначала дороже)</option>
+                            <option value="rating-desc" selected>По рейтингу</option>
+                            <option value="name-asc">По названию (А-Я)</option>
+                        </select>
+                        <div class="relative -ml-7 pointer-events-none">
+                            <i class="ri-arrow-down-s-line"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="hotelList" class="space-y-4">
+                    <!-- Hotel Card 1 -->
+                    <div class="hotel-card bg-white rounded-lg shadow overflow-hidden" data-id="1" data-name="Hotel Victoria" data-price="73332" data-rating="4" data-meal="AI" data-type="hotel" data-stars="4">
+                        <div class="flex flex-col md:flex-row">
+                            <div class="w-full md:w-1/3 h-48 md:h-auto">
+                                <img src="https://readdy.ai/api/search-image?query=luxury%20hotel%20with%20swimming%20pool%20at%20night%2C%20palm%20trees%2C%20beautiful%20lighting%2C%20resort%20in%20Turkey%2C%20high%20quality%20professional%20photo&width=400&height=300&seq=hotel1&orientation=landscape" alt="Hotel Victoria" class="w-full h-full object-cover object-top">
+                            </div>
+                            <div class="w-full md:w-2/3 p-4 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex justify-between items-start">
+                                        <h3 class="text-xl font-semibold">Hotel Victoria</h3>
+                                        <div class="flex">
+                                            <i class="ri-star-fill text-yellow-400"></i>
+                                            <i class="ri-star-fill text-yellow-400"></i>
+                                            <i class="ri-star-fill text-yellow-400"></i>
+                                            <i class="ri-star-fill text-yellow-400"></i>
+                                            <i class="ri-star-line text-yellow-400"></i>
+                                        </div>
+                                    </div>
+                                    <p class="text-sm text-gray-600 mt-1">Исландия</p>
+                                    <div class="flex flex-wrap gap-2 mt-2">
+                                        <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">All Inclusive</span>
+                                        <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Первая линия</span>
+                                        <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded">Песчаный пляж</span>
+                                    </div>
+                                    <p class="text-sm text-gray-700 mt-3">Прекрасный отель с большой территорией, несколькими бассейнами и собственным пляжем. Подходит для семейного отдыха с детьми.</p>
+                                </div>
+                                <div class="flex justify-between items-center mt-4">
+                                    <div>
+                                        <p class="text-gray-500 text-sm">7 ночей, 2 взрослых</p>
+                                        <p class="text-2xl font-bold text-primary">73 332 ₽</p>
+                                    </div>
+                                    <button class="add-to-cart bg-primary text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-700 transition">
+                                        <i class="ri-shopping-cart-2-line"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Hotel Card 2 -->
+                    <div class="hotel-card bg-white rounded-lg shadow overflow-hidden" data-id="2" data-name="Grand Resort & Spa" data-price="95750" data-rating="5" data-meal="AI" data-type="hotel" data-stars="5">
+                        <div class="flex flex-col md:flex-row">
+                            <div class="w-full md:w-1/3 h-48 md:h-auto">
+                                <img src="https://readdy.ai/api/search-image?query=luxury%205-star%20resort%20with%20infinity%20pool%2C%20palm%20trees%2C%20beachfront%2C%20evening%20lighting%2C%20elegant%20architecture%2C%20Turkey%2C%20high%20quality%20professional%20photo&width=400&height=300&seq=hotel2&orientation=landscape" alt="Grand Resort & Spa" class="w-full h-full object-cover object-top">
+                            </div>
+                            <div class="w-full md:w-2/3 p-4 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex justify-between items-start">
+                                        <h3 class="text-xl font-semibold">Grand Resort & Spa</h3>
+                                        <div class="flex">
+                                            <i class="ri-star-fill text-yellow-400"></i>
+                                            <i class="ri-star-fill text-yellow-400"></i>
+                                            <i class="ri-star-fill text-yellow-400"></i>
+                                            <i class="ri-star-fill text-yellow-400"></i>
+                                            <i class="ri-star-fill text-yellow-400"></i>
+                                        </div>
+                                    </div>
+                                    <p class="text-sm text-gray-600 mt-1">Россия</p>
+                                    <div class="flex flex-wrap gap-2 mt-2">
+                                        <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">All Inclusive</span>
+                                        <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Первая линия</span>
+                                        <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded">СПА-центр</span>
+                                    </div>
+                                    <p class="text-sm text-gray-700 mt-3">Роскошный пятизвездочный курорт с собственным пляжем, спа-центром и несколькими ресторанами. Идеальный выбор для взыскательных гостей.</p>
+                                </div>
+                                <div class="flex justify-between items-center mt-4">
+                                    <div>
+                                        <p class="text-gray-500 text-sm">7 ночей, 2 взрослых</p>
+                                        <p class="text-2xl font-bold text-primary">95 750 ₽</p>
+                                    </div>
+                                                                       <button class="add-to-cart bg-primary text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-700 transition">
+                                        <i class="ri-shopping-cart-2-line"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Hotel Card 3 -->
+                    <div class="hotel-card bg-white rounded-lg shadow overflow-hidden" data-id="3" data-name="Sunny Beach Apartments" data-price="52400" data-rating="3" data-meal="BB" data-type="apartment" data-stars="3">
+                        <div class="flex flex-col md:flex-row">
+                            <div class="w-full md:w-1/3 h-48 md:h-auto">
+                                <img src="https://readdy.ai/api/search-image?query=modern%20beach%20apartments%20with%20balconies%2C%20swimming%20pool%2C%20palm%20trees%2C%20Turkey%2C%20high%20quality%20professional%20photo&width=400&height=300&seq=hotel3&orientation=landscape" alt="Sunny Beach Apartments" class="w-full h-full object-cover object-top">
+                            </div>
+                            <div class="w-full md:w-2/3 p-4 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex justify-between items-start">
+                                        <h3 class="text-xl font-semibold">Sunny Beach Apartments</h3>
+                                        <div class="flex">
+                                            <i class="ri-star-fill text-yellow-400"></i>
+                                            <i class="ri-star-fill text-yellow-400"></i>
+                                            <i class="ri-star-fill text-yellow-400"></i>
+                                            <i class="ri-star-line text-yellow-400"></i>
+                                            <i class="ri-star-line text-yellow-400"></i>
+                                        </div>
+                                    </div>
+                                    <p class="text-sm text-gray-600 mt-1">Флоренция</p>
+                                    <div class="flex flex-wrap gap-2 mt-2">
+                                        <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">Завтраки</span>
+                                        <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Вторая линия</span>
+                                        <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded">Кухня</span>
+                                    </div>
+                                    <p class="text-sm text-gray-700 mt-3">Комфортабельные апартаменты недалеко от пляжа. В каждом номере есть кухня, что позволяет самостоятельно готовить. Подходит для экономичного отдыха.</p>
+                                </div>
+                                <div class="flex justify-between items-center mt-4">
+                                    <div>
+                                        <p class="text-gray-500 text-sm">7 ночей, 2 взрослых</p>
+                                        <p class="text-2xl font-bold text-primary">52 400 ₽</p>
+                                    </div>
+                                    <button class="add-to-cart bg-primary text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-700 transition">
+                                        <i class="ri-shopping-cart-2-line"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Hotel Card 4 -->
+                    <div class="hotel-card bg-white rounded-lg shadow overflow-hidden" data-id="4" data-name="Sea View Villa" data-price="128500" data-rating="4" data-meal="HB" data-type="villa" data-stars="4">
+                        <div class="flex flex-col md:flex-row">
+                            <div class="w-full md:w-1/3 h-48 md:h-auto">
+                                <img src="https://avatars.mds.yandex.net/i?id=807c71df1fea78d9abe80940a89260f2_l-4825925-images-thumbs&n=13" alt="Sea View Villa" class="w-full h-full object-cover object-top">
+                            </div>
+                            <div class="w-full md:w-2/3 p-4 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex justify-between items-start">
+                                        <h3 class="text-xl font-semibold">Sea View Villa</h3>
+                                        <div class="flex">
+                                            <i class="ri-star-fill text-yellow-400"></i>
+                                            <i class="ri-star-fill text-yellow-400"></i>
+                                            <i class="ri-star-fill text-yellow-400"></i>
+                                            <i class="ri-star-fill text-yellow-400"></i>
+                                            <i class="ri-star-line text-yellow-400"></i>
+                                        </div>
+                                    </div>
+                                    <p class="text-sm text-gray-600 mt-1">Кейптаун</p>
+                                    <div class="flex flex-wrap gap-2 mt-2">
+                                        <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">Полупансион</span>
+                                        <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Первая линия</span>
+                                        <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded">Приватный бассейн</span>
+                                    </div>
+                                    <p class="text-sm text-gray-700 mt-3">Роскошная вилла с приватным бассейном и потрясающим видом на море. Идеально подходит для романтического отдыха или отдыха небольшой компанией.</p>
+                                </div>
+                                <div class="flex justify-between items-center mt-4">
+                                    <div>
+                                        <p class="text-gray-500 text-sm">7 ночей, 2 взрослых</p>
+                                        <p class="text-2xl font-bold text-primary">128 500 ₽</p>
+                                    </div>
+                                    <button class="add-to-cart bg-primary text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-700 transition">
+                                        <i class="ri-shopping-cart-2-line"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Hotel Card 5 -->
+                    <div class="hotel-card bg-white rounded-lg shadow overflow-hidden" data-id="5" data-name="City Hostel" data-price="21500" data-rating="2" data-meal="RO" data-type="hostel" data-stars="2">
+                        <div class="flex flex-col md:flex-row">
+                            <div class="w-full md:w-1/3 h-48 md:h-auto">
+                                <img src="https://avatars.mds.yandex.net/get-altay/10632051/2a00000191c6dcafa0ca27c32b9f8772dcfe/XXXL" alt="City Hostel" class="w-full h-full object-cover object-top">
+                            </div>
+                            <div class="w-full md:w-2/3 p-4 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex justify-between items-start">
+                                        <h3 class="text-xl font-semibold">City Hostel</h3>
+                                        <div class="flex">
+                                            <i class="ri-star-fill text-yellow-400"></i>
+                                            <i class="ri-star-fill text-yellow-400"></i>
+                                            <i class="ri-star-line text-yellow-400"></i>
+                                            <i class="ri-star-line text-yellow-400"></i>
+                                            <i class="ri-star-line text-yellow-400"></i>
+                                        </div>
+                                    </div>
+                                    <p class="text-sm text-gray-600 mt-1">ЮАР</p>
+                                    <div class="flex flex-wrap gap-2 mt-2">
+                                        <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">Без питания</span>
+                                        <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Центр города</span>
+                                        <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded">Wi-Fi</span>
+                                    </div>
+                                    <p class="text-sm text-gray-700 mt-3">Бюджетный хостел в центре города с общей кухней и зоной отдыха. Отличный вариант для молодежи и самостоятельных путешественников.</p>
+                                </div>
+                                <div class="flex justify-between items-center mt-4">
+                                    <div>
+                                        <p class="text-gray-500 text-sm">7 ночей, 2 взрослых</p>
+                                        <p class="text-2xl font-bold text-primary">21 500 ₽</p>
+                                    </div>
+                                    <button class="add-to-cart bg-primary text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-700 transition">
+                                        <i class="ri-shopping-cart-2-line"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Hotel Card 6 -->
+                    <div class="hotel-card bg-white rounded-lg shadow overflow-hidden" data-id="6" data-name="Paradise Resort" data-price="87600" data-rating="4" data-meal="FB" data-type="hotel" data-stars="4">
+                        <div class="flex flex-col md:flex-row">
+                            <div class="w-full md:w-1/3 h-48 md:h-auto">
+                                <img src="https://avatars.mds.yandex.net/get-altay/2433982/2a000001728e9d9d73acb4e915b9e1b9f195/XXXL" alt="Paradise Resort" class="w-full h-full object-cover object-top">
+                            </div>
+                            <div class="w-full md:w-2/3 p-4 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex justify-between items-start">
+                                        <h3 class="text-xl font-semibold">Paradise Resort</h3>
+                                        <div class="flex">
+                                            <i class="ri-star-fill text-yellow-400"></i>
+                                            <i class="ri-star-fill text-yellow-400"></i>
+                                            <i class="ri-star-fill text-yellow-400"></i>
+                                            <i class="ri-star-fill text-yellow-400"></i>
+                                            <i class="ri-star-line text-yellow-400"></i>
+                                        </div>
+                                    </div>
+                                    <p class="text-sm text-gray-600 mt-1">Куба</p>
+                                    <div class="flex flex-wrap gap-2 mt-2">
+                                        <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">Полный пансион</span>
+                                        <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Первая линия</span>
+                                        <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded">Анимация</span>
+                                    </div>
+                                    <p class="text-sm text-gray-700 mt-3">Отличный курортный отель с полным пансионом, анимацией и развлечениями для всей семьи. Большая зеленая территория и чистый пляж.</p>
+                                </div>
+                                <div class="flex justify-between items-center mt-4">
+                                    <div>
+                                        <p class="text-gray-500 text-sm">7 ночей, 2 взрослых</p>
+                                        <p class="text-2xl font-bold text-primary">87 600 ₽</p>
+                                    </div>
+                                    <button class="add-to-cart bg-primary text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-700 transition">
+                                        <i class="ri-shopping-cart-2-line"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для карточки товара -->
+    <div id="hotelModal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+        <div class="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 transition-opacity" aria-hidden="true">
+                <div class="absolute inset-0 bg-gray-500 opacity-75"></div>
+            </div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            <div class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-4xl sm:w-full">
+                <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                    <div class="sm:flex sm:items-start">
+                        <div class="mt-3 text-center sm:mt-0 sm:text-left w-full">
+                            <div class="flex justify-between items-start">
+                                <h3 id="modalTitle" class="text-2xl leading-6 font-medium text-gray-900"></h3>
+                                <button id="closeModal" type="button" class="text-gray-400 hover:text-gray-500 focus:outline-none">
+                                    <i class="ri-close-line ri-xl"></i>
+                                </button>
+                            </div>
+                            <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div class="md:col-span-1">
+                                    <img id="modalImage" src="" alt="" class="w-full h-48 md:h-64 object-cover rounded-lg">
+                                    <div class="mt-4 flex justify-between">
+                                        <div>
+                                            <p class="text-sm text-gray-500">Страна:</p>
+                                            <p id="modalLocation" class="font-medium"></p>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm text-gray-500">Рейтинг:</p>
+                                            <div id="modalRating" class="flex"></div>
+                                        </div>
+                                    </div>
+                                    <div class="mt-4">
+                                        <p class="text-sm text-gray-500">Тип:</p>
+                                        <p id="modalType" class="font-medium"></p>
+                                    </div>
+                                    <div class="mt-4">
+                                        <p class="text-sm text-gray-500">Питание:</p>
+                                        <p id="modalMeal" class="font-medium"></p>
+                                    </div>
+                                </div>
+                                <div class="md:col-span-2">
+                                    <div class="flex flex-wrap gap-2 mb-4" id="modalTags"></div>
+                                    <p id="modalDescription" class="text-gray-700"></p>
+                                    <div class="mt-6">
+                                        <h4 class="font-medium mb-2">Удобства:</h4>
+                                        <div class="grid grid-cols-2 gap-2" id="modalAmenities"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
+                    <div class="flex items-center justify-between w-full">
+                        <div>
+                            <p class="text-gray-500 text-sm">7 ночей, 2 взрослых</p>
+                            <p id="modalPrice" class="text-2xl font-bold text-primary"></p>
+                        </div>
+                        <button id="modalAddToCart" class="add-to-cart bg-primary text-white px-6 py-2 rounded-lg flex items-center hover:bg-blue-700 transition">
+                            <i class="ri-shopping-cart-2-line mr-2"></i> Добавить в корзину
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно корзины -->
+    <div id="cartModal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+        <div class="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 transition-opacity" aria-hidden="true">
+                <div class="absolute inset-0 bg-gray-500 opacity-75"></div>
+            </div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            <div class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-2xl sm:w-full">
+                <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                    <div class="sm:flex sm:items-start">
+                        <div class="mt-3 text-center sm:mt-0 sm:text-left w-full">
+                            <div class="flex justify-between items-start">
+                                <h3 class="text-2xl leading-6 font-medium text-gray-900">Корзина</h3>
+                                <button id="closeCartModal" type="button" class="text-gray-400 hover:text-gray-500 focus:outline-none">
+                                    <i class="ri-close-line ri-xl"></i>
+                                </button>
+                            </div>
+                            <div class="mt-4">
+                                <div id="cartItems" class="space-y-4">
+                                    <!-- Товары будут добавляться сюда динамически -->
+                                    <p id="emptyCartMessage" class="text-gray-500 text-center py-4">Ваша корзина пуста</p>
+                                </div>
+                                <div class="mt-6 border-t pt-4">
+                                    <div class="flex justify-between items-center">
+                                        <span class="font-medium">Итого:</span>
+                                        <span id="cartTotal" class="text-xl font-bold">0 ₽</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
+                    <button id="checkoutButton" type="button" class="w-full bg-primary text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition disabled:opacity-50" disabled>
+                        Оформить заказ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-50 dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700">
+        <div class="container mx-auto px-4 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Лого и контакты -->
+                <div class="col-span-1">
+                    <a href="../index.html" class="logo flex items-center mb-4">
+                        <img src="../img/icon-dark.png" alt="Wayfarer Logo" class="h-8">
+                        <span class="logo-text text-2xl ml-2">wayfarer</span>
+                    </a>
+                    <div class="space-y-2">
+                        <div class="flex items-center">
+                            <i class="ri-phone-line text-primary mr-2"></i>
+                            <span class="text-gray-600 dark:text-gray-300">+7 (123) 456-78-90</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="ri-mail-line text-primary mr-2"></i>
+                            <span class="text-gray-600 dark:text-gray-300">info@wayfarer.com</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="ri-map-pin-line text-primary mr-2"></i>
+                            <span class="text-gray-600 dark:text-gray-300">г. Москва, ул. Примерная, 123</span>
+                        </div>
+                    </div>
+                </div>
+    
+                <!-- Сервисы -->
+                <div class="col-span-1">
+                    <h3 class="text-lg font-semibold mb-4 text-gray-800 dark:text-white">Сервисы</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-blue-400 transition">Горящие туры</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-blue-400 transition">Поиск туров</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-blue-400 transition">Авиабилеты</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-blue-400 transition">Отели</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-blue-400 transition">Страхование</a></li>
+                    </ul>
+                </div>
+    
+                <!-- Подписка -->
+                <div class="col-span-1 md:col-span-2">
+                    <h3 class="text-lg font-semibold mb-4 text-gray-800 dark:text-white">Подписка на рассылку</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4">Будьте в курсе наших лучших предложений</p>
+                    <form class="flex flex-col sm:flex-row gap-2">
+                        <div class="relative flex-grow">
+                            <i class="ri-mail-line absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                            <input type="email" placeholder="Ваш email" class="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary dark:bg-gray-700 dark:text-white">
+                        </div>
+                        <button type="submit" class="px-6 py-2 bg-primary text-white rounded-lg hover:bg-blue-700 transition whitespace-nowrap">
+                            Подписаться
+                        </button>
+                    </form>
+                    <div class="mt-6">
+                        <h4 class="text-md font-medium mb-2 text-gray-800 dark:text-white">Способы оплаты</h4>
+                        <div class="flex gap-2">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/visa/visa-original.svg" alt="Visa" class="h-8">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mastercard/mastercard-original.svg" alt="Mastercard" class="h-8">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Mir_logo.svg/1200px-Mir_logo.svg.png" alt="Mir" class="h-8">
+                        </div>
+                    </div>
+                </div>
+            </div>
+    
+            <!-- Нижняя часть футера -->
+            <div class="border-t border-gray-200 dark:border-gray-700 mt-8 pt-6 flex flex-col md:flex-row justify-between items-center">
+                <div class="text-gray-500 dark:text-gray-400 text-sm mb-4 md:mb-0">
+                    © 2023 Wayfarer. Все права защищены.
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-blue-400 transition">
+                        <i class="ri-facebook-fill ri-lg"></i>
+                    </a>
+                    <a href="#" class="text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-blue-400 transition">
+                        <i class="ri-instagram-line ri-lg"></i>
+                    </a>
+                    <a href="#" class="text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-blue-400 transition">
+                        <i class="ri-telegram-fill ri-lg"></i>
+                    </a>
+                    <a href="#" class="text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-blue-400 transition">
+                        <i class="ri-youtube-fill ri-lg"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+   
+    <script src="../js/katalog.js"></script>
+</body>
+</html>
